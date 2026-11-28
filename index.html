@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dec 5 Wine Crawl · Leytonstone to Dalston</title>
+<style>
+:root{--bg:#f8f9fa;--card:#fff;--ink:#202124;--mute:#5f6368;--line:#dadce0;--blue:#1a73e8;--red:#d93025;--tube:#dc241f;--og:#ee7c0e;--land:#f1efe9;--rd:#fff;--rdc:#d6d3cc;--water:#aadaff;--chip:#e8f0fe;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#202124;--card:#2d2e31;--ink:#e8eaed;--mute:#9aa0a6;--line:#3c4043;--blue:#8ab4f8;--red:#f28b82;--land:#292b2f;--rd:#3c4043;--rdc:#2a2c30;--water:#1f3a52;--chip:#394457}}
+:root[data-theme="dark"]{--bg:#202124;--card:#2d2e31;--ink:#e8eaed;--mute:#9aa0a6;--line:#3c4043;--blue:#8ab4f8;--red:#f28b82;--land:#292b2f;--rd:#3c4043;--rdc:#2a2c30;--water:#1f3a52;--chip:#394457}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,"Google Sans",Arial,system-ui,sans-serif;line-height:1.4}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:22px;font-weight:500;margin:6px 0 2px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+svg{display:block}
+.map{width:100%;height:auto}
+.land{fill:var(--land)}.water{stroke:var(--water);fill:none;stroke-width:14;stroke-linecap:round}
+.rc{stroke:var(--rdc);stroke-width:9;fill:none;stroke-linecap:round}.rw{stroke:var(--rd);stroke-width:6;fill:none;stroke-linecap:round}
+.walk{stroke:var(--blue);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:0 9}
+.casing{stroke:var(--card);stroke-width:10;fill:none;stroke-linecap:round}
+.tl{stroke-width:6;fill:none;stroke-linecap:round}
+.pin{fill:var(--red);stroke:#fff;stroke-width:2.5}.pn{fill:#fff;font:700 13px Roboto,Arial,sans-serif;text-anchor:middle}
+.lb{font:500 13px Roboto,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.sm{font:400 11px Roboto,Arial,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.st{fill:var(--card);stroke:var(--mute);stroke-width:3}
+.pl rect{fill:var(--card);stroke:var(--line);stroke-width:1}.pl text{font:500 11px Roboto,Arial,sans-serif;fill:var(--ink)}
+.ic{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.ic circle.f{fill:currentColor}
+.legend{display:flex;flex-wrap:wrap;gap:16px;padding:10px 14px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:20px;margin-right:6px;vertical-align:middle;border-top:4px solid}
+.head{padding:14px 16px;border-bottom:1px solid var(--line)}
+.head b{font-weight:500;font-size:16px}.head span{color:var(--mute);font-size:13px;display:block}
+.rows{padding:6px 12px 14px}
+.r{display:grid;grid-template-columns:48px 26px 1fr;column-gap:8px}
+.t{font-size:12.5px;color:var(--mute);padding-top:2px;text-align:right}.t.b{color:var(--ink);font-weight:500;font-size:14px}
+.rail{position:relative;display:flex;justify-content:center}
+.rail:before{content:"";position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);border-left:4px dotted var(--blue)}
+.rail.x:before{border-left:4px solid var(--c)}
+.rail.p:before{top:20px}
+.rail[style*="--last"]:before,.rail.n:before{display:none}
+.pinm.o{background:var(--card);color:var(--red);border:2px solid var(--red)}
+.opt{fill:var(--card);stroke:var(--red);stroke-width:3}.on{fill:var(--red);font:700 12px Roboto,Arial,sans-serif;text-anchor:middle}
+.cn{stroke:var(--mute);stroke-width:2.5;fill:none;stroke-dasharray:2 6;stroke-linecap:round}
+.h2{font-size:15px;font-weight:500;padding:14px 16px 0}.h2 span{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.pinm{position:relative;z-index:1;width:24px;height:24px;margin-top:2px;border-radius:50%;background:var(--red);color:#fff;font:700 12px/24px Roboto,Arial,sans-serif;text-align:center;border:2px solid var(--card)}
+.ds{position:relative;z-index:1;width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--card);border:2px solid var(--blue);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.rail.x .ds{border-color:var(--c);color:var(--c)}
+.ds svg{width:14px;height:14px}
+.body{padding:2px 0 14px}
+.body h3{margin:0;font-size:15px;font-weight:500}
+.body p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.body a{font-size:13px;color:var(--blue);text-decoration:none}
+.leg{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding-bottom:12px}
+.leg em{font-style:normal;color:var(--mute);white-space:nowrap}
+.badge{display:inline-block;color:#fff;font-size:11.5px;font-weight:500;padding:1px 8px;border-radius:10px;margin-right:6px;background:var(--c)}
+.tot{font-size:12.5px;color:var(--mute);background:var(--chip);border-radius:8px;padding:6px 10px;margin:0 0 10px 82px}
+.note{font-size:12.5px;color:var(--mute);margin:14px 4px 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="w" viewBox="0 0 16 16"><circle class="f" cx="9" cy="2.6" r="1.4" stroke="none"/><path d="M9 5.2 7.2 9l2 2.2L8.2 15M7.2 9 4.5 10.5M9 5.2l2.8 2.6"/></symbol>
+<symbol id="tr" viewBox="0 0 16 16"><rect x="3.5" y="1.5" width="9" height="10" rx="2.5"/><path d="M3.5 7h9M5.5 14.5l1.5-3M10.5 14.5 9 11.5"/><circle class="f" cx="6" cy="9.3" r=".6" stroke="none"/><circle class="f" cx="10" cy="9.3" r=".6" stroke="none"/></symbol>
+</svg>
+<div class="wrap">
+<h1>Dec 5 Wine Crawl</h1>
+<p class="sub">Saturday 5 December · Leytonstone → Homerton → Hackney → Dalston</p>
+
+<div class="card">
+<svg class="map" viewBox="0 0 720 380" role="img" aria-label="Schematic map with walking and transit legs between six wine bars">
+<defs>
+<path id="a" d="M0 120C150 105 300 165 450 150S650 120 720 140"/>
+<path id="b" d="M120 0C150 120 170 260 200 380"/>
+<path id="c" d="M330 0C340 120 300 260 380 380"/>
+<path id="d" d="M640 0C600 120 650 260 610 380"/>
+<path id="e" d="M0 300C200 305 400 250 720 305"/>
+</defs>
+<rect class="land" width="720" height="380"/>
+<path class="water" d="M505 0C545 100 495 220 530 380"/>
+<use href="#a" class="rc"/><use href="#b" class="rc"/><use href="#c" class="rc"/><use href="#d" class="rc"/><use href="#e" class="rc"/>
+<use href="#a" class="rw"/><use href="#b" class="rw"/><use href="#c" class="rw"/><use href="#d" class="rw"/><use href="#e" class="rw"/>
+
+<!-- walking legs -->
+<path class="walk" d="M640 70 590 125"/>
+<path class="walk" d="M475 190 400 215 320 262 255 185 200 140 135 205"/>
+<path class="walk" d="M560 235 560 252"/>
+<!-- transit -->
+<path class="casing" d="M590 125 560 235"/><path class="tl" stroke="#dc241f" d="M590 125 560 235"/>
+<path class="casing" d="M560 235 475 190"/><path class="tl" stroke="#ee7c0e" d="M560 235 475 190"/>
+
+<circle class="st" cx="590" cy="125" r="6"/><text class="sm" x="578" y="129" text-anchor="end">Leyton</text>
+<circle class="st" cx="560" cy="235" r="6"/><text class="sm" x="572" y="228">Stratford</text>
+<circle class="st" cx="475" cy="190" r="6"/><text class="sm" x="475" y="174" text-anchor="middle">Homerton</text>
+
+<g class="pl"><rect x="587" y="84" width="52" height="20" rx="10"/><use href="#w" x="593" y="88" width="12" height="12" class="ic"/><text x="608" y="98">10 min</text></g>
+<g class="pl"><rect x="530" y="170" width="86" height="20" rx="10" style="stroke:#dc241f"/><use href="#tr" x="536" y="174" width="12" height="12" class="ic"/><text x="551" y="184">Central 4 min</text></g>
+<g class="pl"><rect x="534" y="254" width="52" height="20" rx="10"/><use href="#w" x="540" y="258" width="12" height="12" class="ic"/><text x="555" y="268">5 min</text></g>
+<g class="pl"><rect x="484" y="218" width="94" height="20" rx="10" style="stroke:#ee7c0e"/><use href="#tr" x="490" y="222" width="12" height="12" class="ic"/><text x="505" y="232">Overground 8</text></g>
+<g class="pl"><rect x="420" y="187" width="44" height="20" rx="10"/><use href="#w" x="424" y="191" width="12" height="12" class="ic"/><text x="438" y="201">6</text></g>
+<g class="pl"><rect x="344" y="226" width="44" height="20" rx="10"/><use href="#w" x="348" y="230" width="12" height="12" class="ic"/><text x="362" y="240">9</text></g>
+<g class="pl"><rect x="266" y="212" width="44" height="20" rx="10"/><use href="#w" x="270" y="216" width="12" height="12" class="ic"/><text x="284" y="226">6</text></g>
+<g class="pl"><rect x="206" y="152" width="44" height="20" rx="10"/><use href="#w" x="210" y="156" width="12" height="12" class="ic"/><text x="224" y="166">5</text></g>
+<g class="pl"><rect x="146" y="165" width="44" height="20" rx="10"/><use href="#w" x="150" y="169" width="12" height="12" class="ic"/><text x="164" y="179">5</text></g>
+
+<circle class="pin" cx="640" cy="70" r="13"/><text class="pn" x="640" y="75">1</text><text class="lb" x="640" y="44" text-anchor="middle">Le Regret</text>
+<circle class="pin" cx="400" cy="215" r="13"/><text class="pn" x="400" y="220">2</text><text class="lb" x="418" y="244">In Vino Veritas</text>
+<circle class="pin" cx="320" cy="262" r="13"/><text class="pn" x="320" y="267">3</text><text class="lb" x="320" y="292" text-anchor="middle">bastardo</text>
+<circle class="pin" cx="255" cy="185" r="13"/><text class="pn" x="255" y="190">4</text><text class="lb" x="274" y="190">Binch</text>
+<circle class="pin" cx="200" cy="140" r="13"/><text class="pn" x="200" y="145">5</text><text class="lb" x="200" y="114" text-anchor="middle">People’s Wine</text>
+<circle class="pin" cx="135" cy="205" r="13"/><text class="pn" x="135" y="210">6</text><text class="lb" x="152" y="212">dan’s</text>
+<path class="cn" d="M135 205 50 170"/><path class="cn" d="M135 205 70 250"/><path class="cn" d="M135 205 195 262"/><g class="pl"><rect x="70" y="177" width="44" height="20" rx="10"/><use href="#w" x="74" y="181" width="12" height="12" class="ic"/><text x="88" y="191">3</text></g><g class="pl"><rect x="80" y="218" width="44" height="20" rx="10"/><use href="#w" x="84" y="222" width="12" height="12" class="ic"/><text x="98" y="232">7</text></g><g class="pl"><rect x="143" y="223" width="44" height="20" rx="10"/><use href="#w" x="147" y="227" width="12" height="12" class="ic"/><text x="161" y="237">12</text></g><circle class="opt" cx="50" cy="170" r="12"/><text class="on" x="50" y="174">A</text><text class="lb" x="50" y="146" text-anchor="middle">Weino BIB</text><circle class="opt" cx="70" cy="250" r="12"/><text class="on" x="70" y="254">B</text><text class="lb" x="70" y="278" text-anchor="middle">Hector’s</text><circle class="opt" cx="195" cy="262" r="12"/><text class="on" x="195" y="266">C</text><text class="lb" x="195" y="292" text-anchor="middle">Newcomer Wines</text>
+<text class="sm" x="10" y="370">Schematic, not to scale</text>
+</svg>
+<div class="legend">
+<span><i style="border-top-style:dotted;border-color:var(--blue)"></i>Walk</span>
+<span><i style="border-color:#dc241f"></i>Central line</span>
+<span><i style="border-color:#ee7c0e"></i>Overground</span>
+<span><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline;vertical-align:middle;margin-right:6px"><circle cx="7" cy="7" r="5" fill="none" stroke="var(--red)" stroke-width="2.5"/></svg>Optional extra</span>
+</div>
+</div>
+
+<div class="card">
+<div class="head"><b>6 stops · about 1 h 10 min travel in total</b><span>12:00 to late · all travel times are estimates</span></div>
+<div class="rows">
+
+<div class="r"><div class="t b">12:00</div><div class="rail p"><div class="pinm">1</div></div><div class="body"><h3>Le Regret</h3><p>Meet here. Coffee, breakfast bits and a first glass.</p><a href="https://www.google.com/maps/search/?api=1&query=Le+Regret+289+High+Road+Leytonstone+E11+4HH">Open in Maps</a></div></div>
+
+<div class="r"><div class="t">13:15</div><div class="rail"><div class="ds"><svg class="ic"><use href="#w"/></svg></div></div><div class="leg"><span>Walk to Leyton station</span><em>10 min</em></div></div>
+<div class="r" style="--c:#dc241f"><div class="t">13:25</div><div class="rail x"><div class="ds"><svg class="ic"><use href="#tr"/></svg></div></div><div class="leg"><span><span class="badge">Central</span>Leyton → Stratford · 1 stop</span><em>4 min</em></div></div>
+<div class="r"><div class="t">13:32</div><div class="rail"><div class="ds"><svg class="ic"><use href="#w"/></svg></div></div><div class="leg"><span>Walk to the Overground platforms</span><em>5 min</em></div></div>
+<div class="r" style="--c:#ee7c0e"><div class="t">13:40</div><div class="rail x"><div class="ds"><svg class="ic"><use href="#tr"/></svg></div></div><div class="leg"><span><span class="badge">Overground</span>Stratford → Homerton · 2 stops</span><em>8 min</em></div></div>
+<div class="r"><div class="t">13:48</div><div class="rail"><div class="ds"><svg class="ic"><use href="#w"/></svg></div></div><div class="leg"><span>Walk to In Vino Veritas</span><em>6 min</em></div></div>
+<p class="tot">Le Regret to In Vino Veritas: about 45 min including waits</p>
+
+<div class="r"><div class="t b">14:00</div><div class="rail p"><div class="pinm">2</div></div><div class="body"><h3>In Vino Veritas Wine Bar &amp; Bottle Shop</h3><p>Settle in with a bottle and a cheese or charcuterie board.</p><a href="https://www.google.com/maps/search/?api=1&query=In+Vino+Veritas+Wine+Bar+Hackney">Open in Maps</a></div></div>
+<div class="r"><div class="t">15:20</div><div class="rail"><div class="ds"><svg class="ic"><use href="#w"/></svg></div></div><div class="leg"><span>Walk to bastardo</span><em>9 min</em></div></div>
+
+<div class="r"><div class="t b">15:30</div><div class="rail p"><div class="pinm">3</div></div><div class="body"><h3>bastardo (by LARDO)</h3><p>Afternoon glass and snacks.</p><a href="https://www.google.com/maps/search/?api=1&query=bastardo+by+LARDO+Hackney">Open in Maps</a></div></div>
+<div class="r"><div class="t">16:50</div><div class="rail"><div class="ds"><svg class="ic"><use href="#w"/></svg></div></div><div class="leg"><span>Walk to Binch</span><em>6 min</em></div></div>
+
+<div class="r"><div class="t b">17:00</div><div class="rail p"><div class="pinm">4</div></div><div class="body"><h3>Binch</h3><p>A slow golden-hour pour before the evening kicks in.</p><a href="https://www.google.com/maps/search/?api=1&query=Binch+Homerton+High+Street+wine+bar">Open in Maps</a></div></div>
+<div class="r"><div class="t">18:20</div><div class="rail"><div class="ds"><svg class="ic"><use href="#w"/></svg></div></div><div class="leg"><span>Walk to People’s Wine Dalston</span><em>5 min</em></div></div>
+
+<div class="r"><div class="t b">18:30</div><div class="rail p"><div class="pinm">5</div></div><div class="body"><h3>People’s Wine Dalston</h3><p>Early-evening glass, with food if we’re peckish.</p><a href="https://www.google.com/maps/search/?api=1&query=People%27s+Wine+Dalston">Open in Maps</a></div></div>
+<div class="r"><div class="t">19:50</div><div class="rail"><div class="ds"><svg class="ic"><use href="#w"/></svg></div></div><div class="leg"><span>Walk to dan’s</span><em>5 min</em></div></div>
+
+<div class="r"><div class="t b">20:00</div><div class="rail p" style="--last:1"><div class="pinm">6</div></div><div class="body" style="padding-bottom:0"><h3>dan’s</h3><p>Last stop. Raise a final glass.</p><a href="https://www.google.com/maps/search/?api=1&query=dan%27s+wine+bar+Dalston">Open in Maps</a></div></div>
+
+</div></div>
+<div class="card"><div class="h2">Optional extras after dan’s<span>All close by. Walk times are estimates from dan’s, and hours are from listings, so check before you go.</span></div><div class="rows">
+<div class="r"><div class="t b">~3 min</div><div class="rail n"><div class="pinm o">A</div></div><div class="body"><h3>Weino BIB</h3><p>A natural wine shop, deli and bar on Balls Pond Road. Listed as open until 10pm on Saturdays, so go here first.</p><a href="https://www.google.com/maps/search/?api=1&query=Weino+BIB+39+Balls+Pond+Road+London">Open in Maps</a></div></div>
+<div class="r"><div class="t b">~7 min</div><div class="rail n"><div class="pinm o">B</div></div><div class="body"><h3>Hector’s</h3><p>A small, cosy natural wine bar in De Beauvoir with a neighbourhood crowd. Wine bar from 2pm on Saturdays, no reservations.</p><a href="https://www.google.com/maps/search/?api=1&query=Hector%27s+49a+Ardleigh+Road+London">Open in Maps</a></div></div>
+<div class="r"><div class="t b">~12 min</div><div class="rail n"><div class="pinm o">C</div></div><div class="body"><h3>Newcomer Wines</h3><p>Austrian and Central European wines with a tucked-away garden. Listed as open to 11pm on Saturdays, no bookings.</p><a href="https://www.google.com/maps/search/?api=1&query=Newcomer+Wines+5+Dalston+Lane+London">Open in Maps</a></div></div>
+</div></div>
+<p class="note">Times are a guide, so we’ll go with the flow. Walking times are rough estimates from the map, and train waits aren’t exact. Bar opening hours still need a final check on the day. For live times use Google Maps or TfL Go.</p>
+</div>
+</body>
+</html>
